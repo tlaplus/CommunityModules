@@ -245,7 +245,15 @@ THEOREM ExistsPathIffExistsSimplePath ==
       <4>7. i \notin Repeats(qq)
         BY <3>2
       <4>8. inj \notin Surjection(Repeats(qq), Repeats(pp))
-        BY <3>2, <4>6, <4>7, SMTT(10) DEF Surjection
+        <5>1. j > i
+          BY <3>2
+        <5>2. ASSUME NEW ii \in Repeats(qq)
+              PROVE inj[ii] # i
+          <6>1. ii \in Int
+            OBVIOUS
+          <6>. HIDE DEF Repeats, qq
+          <6>. QED  BY <5>1, <6>1, <4>7
+        <5>. QED  BY <4>6, <5>2, Zenon DEF Surjection
       <4>9. /\ CR(qq) <= CR(pp)
             /\ CR(qq) # CR(pp)
         <5>. HIDE DEF Repeats, inj, qq
@@ -368,7 +376,9 @@ THEOREM TreeSimplePath ==
   BY DEF Path 
 <1>. DEFINE S == {p[k] : k \in i .. j}
 <1>1. PICK k \in i..j : \A e \in G.edge : e[1] = p[k] => e[2] \notin S 
-  BY TreeAcyclic, S \subseteq G.node, S # {}
+  <2>1. PICK q \in S : \A e \in G.edge : e[1] = q => e[2] \notin S
+    BY TreeAcyclic, S \subseteq G.node, S # {}, Zenon
+  <2>. QED  BY <2>1, Zenon
 <1>2. CASE k < j
   <2>1. /\ <<p[k], p[k+1]>> \in G.edge
         /\ p[k+1] \in S 

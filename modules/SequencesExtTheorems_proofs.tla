@@ -705,7 +705,14 @@ THEOREM EmptyIsSuffix ==
          /\ IsSuffix(s, <<>>) <=> s = <<>>
          /\ IsStrictSuffix(<<>>, s) <=> s # <<>>
          /\ ~ IsStrictSuffix(s, <<>>)
-BY IsSuffixProperties, IsStrictSuffixProperties
+<1>1. Reverse(s) \in Seq(S)
+  BY ReverseProperties
+<1>2. Reverse(s) = <<>> <=> s = <<>>
+  BY ReverseEmpty, ReverseEmptyIffEmpty
+<1>3. /\ IsPrefix(<<>>, Reverse(s))
+      /\ IsPrefix(Reverse(s), <<>>) <=> Reverse(s) = <<>>
+  BY <1>1, EmptyIsPrefix
+<1>. QED  BY <1>2, <1>3, ReverseEmpty DEF IsSuffix, IsStrictSuffix
 
 THEOREM IsSuffixConcat ==
   ASSUME NEW S, NEW s \in Seq(S), NEW t \in Seq(S)
@@ -731,7 +738,7 @@ THEOREM IsSuffixPartialOrder ==
          /\ \A s,t \in Seq(S) : IsSuffix(s,t) /\ IsSuffix(t,s) => s = t
          /\ \A s,t,u \in Seq(S) : IsSuffix(s,t) /\ IsSuffix(t,u) => IsSuffix(s,u)
 <1>1. ASSUME NEW s \in Seq(S) PROVE IsSuffix(s,s)
-  BY s = s \o <<>>, IsSuffixProperties
+  BY IsPrefixPartialOrder, ReverseProperties DEF IsSuffix
 <1>2. ASSUME NEW s \in Seq(S), NEW t \in Seq(S), IsSuffix(s,t), IsSuffix(t,s)
       PROVE  s = t
   BY <1>2, IsPrefixPartialOrder, ReverseProperties, ReverseEqual DEF IsSuffix
