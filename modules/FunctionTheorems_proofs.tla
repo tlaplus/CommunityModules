@@ -1431,7 +1431,16 @@ BY SumFunctionOnSetZero DEF SumFunction
 THEOREM SumFunctionConst ==
   ASSUME NEW S, IsFiniteSet(S), NEW c \in Int
   PROVE  SumFunction([s \in S |-> c]) = c * Cardinality(S)
-BY SumFunctionOnSetConst DEF SumFunction
+<1>. DEFINE f == [s \in S |-> c]
+<1>1. DOMAIN f = S
+  OBVIOUS
+<1>2. f \in [S -> Int]
+  OBVIOUS
+<1>3. \A x \in S : f[x] = c
+  OBVIOUS
+<1>4. SumFunctionOnSet(f, S) = c * Cardinality(S)
+  BY <1>2, <1>3, SumFunctionOnSetConst
+<1>. QED  BY <1>1, <1>4 DEF SumFunction
 
 THEOREM SumFunctionMonotonic ==
   ASSUME NEW f, IsFiniteSet(DOMAIN f), NEW g, DOMAIN g = DOMAIN f,
