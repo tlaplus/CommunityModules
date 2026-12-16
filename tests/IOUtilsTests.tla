@@ -51,6 +51,21 @@ ASSUME(AssertEq(zeroPadN(0, 1), "0"))
 
 ASSUME PrintT("IOUtilsTests!B")
 
+\* Force a stack overflow while evaluating a TXT argument, before any file I/O.
+RECURSIVE OverflowArg(_)
+OverflowArg(n) == 1 + OverflowArg(n)
+
+LOCAL TxtOptions == [format |-> "TXT", charset |-> "UTF-8", openOptions |-> <<>>]
+LOCAL SerializeOverflow ==
+    [exitValue |-> 1, stdout |-> "",
+     stderr |-> "Serialize error invalid parameters: java.lang.StackOverflowError"]
+
+ASSUME AssertEq(Serialize(OverflowArg(0), "unused", TxtOptions), SerializeOverflow)
+ASSUME AssertEq(Serialize("", OverflowArg(0), TxtOptions), SerializeOverflow)
+ASSUME AssertEq(Deserialize(OverflowArg(0), TxtOptions),
+                [exitValue |-> 1, stdout |-> "",
+                 stderr |-> "Deserialize error invalid parameters: java.lang.StackOverflowError"])
+
 \* Simple round-trip test with a variety of different small structures
 
 file == "build/tests/bin-serialize-test.vos"
