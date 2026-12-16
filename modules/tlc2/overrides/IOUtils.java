@@ -105,7 +105,7 @@ public class IOUtils {
 		
 		try {
 			opts = (RecordValue) tool.eval(args[2], c, s0, s1, control, cm);
-		} catch (Exception e){
+		} catch (Exception | StackOverflowError e) {
 			return new RecordValue(EXEC_NAMES, new Value[] { IntValue.ValOne, new StringValue(""), new StringValue(msgInvalidParam + e.toString()) }, false);
 		}
 		
@@ -126,7 +126,7 @@ public class IOUtils {
 				openOptions = Arrays.asList(openOptionstv.getElems()).stream()
 						.map(e -> (StringValue) e)
 						.toArray(size -> new StringValue[size]);
-			} catch(Exception e) {
+			} catch (Exception | StackOverflowError e) {
 				return new RecordValue(EXEC_NAMES, new Value[] { IntValue.ValOne, new StringValue(""), new StringValue(msgInvalidParam + e.toString()) }, false);
 			}
 			
@@ -168,7 +168,7 @@ public class IOUtils {
 		
 		try {
 			opts = (RecordValue) tool.eval(args[1], c, s0, s1, control, cm);
-		} catch (Exception e){
+		} catch (Exception | StackOverflowError e) {
 			return new RecordValue(EXEC_NAMES, new Value[] { IntValue.ValOne, new StringValue(""), new StringValue(msgInvalidParam + e.toString()) }, false);
 		}
 		
@@ -181,7 +181,7 @@ public class IOUtils {
 			try {
 				filepath = (StringValue) tool.eval(args[0], c, s0, s1, control, cm);
 				charset = (StringValue) opts.apply(new StringValue("charset"), EvalControl.Clear);
-			} catch(Exception e) {
+			} catch (Exception | StackOverflowError e) {
 				return new RecordValue(EXEC_NAMES, new Value[] { IntValue.ValOne, new StringValue(""), new StringValue(msgInvalidParam + e.toString()) }, false);
 			}
 			
